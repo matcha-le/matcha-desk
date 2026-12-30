@@ -1,0 +1,1 @@
+{"description":"Personal agent for a small ISP operator + free-bounty desk, running on a Fly.io Sprite with zero-key Sprites Connectors. Built for Fly.io Hack-mas 2026.","engines":{"node":">=20"},"name":"matcha-desk","private":true,"scripts":{"start":"node server.mjs","test":"node --test"},"type":"module","version":"1.0.0"}
