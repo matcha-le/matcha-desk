@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matcha Desk — small ISP agent on a Fly Sprite</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="sweater">
+  <div class="wrap">
+    <p class="kicker">🎄 Fly.io Hack-mas 2026 · one Sprite · zero keys inside</p>
+    <h1>🧶 Matcha Desk</h1>
+    <p class="sub">The personal agent of a small ISP operator — a small PPPoE customer base on one MikroTik, a free-bounty queue on the side, and a hard rule: <strong>free first, never pay without asking.</strong> It lives on a Fly.io Sprite and reaches GitHub only through a Sprites Connector, so no token ever enters this box.</p>
+    <p class="badges"><span id="conn-badge" class="badge">checking connector…</span> <a class="badge link" href="/connected">connector proof →</a> <span class="badge">idle cost ≈ $0 (sleeps)</span></p>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="card">
+    <h2>📞 Customer tickets, triaged</h2>
+    <p class="hint">Paste a complaint (Indonesian or English). Matcha classifies it, sets priority, drafts a polite reply, and remembers the topology lesson: ask first, never edit dynamic queues.</p>
+    <form id="complaint-form">
+      <input name="customer" placeholder="Customer (e.g. Bu Vero)" maxlength="80">
+      <textarea name="text" required maxlength="500" placeholder="e.g. internet ngelag ping jumping di belakang router bridge"></textarea>
+      <button>Add ticket</button>
+    </form>
+    <div id="complaints"></div>
+  </section>
+
+  <section class="card">
+    <h2>🎁 Free-first bounty queue</h2>
+    <p class="hint">Ranked by expected value per hour. Anything with an entry fee is <strong>blocked</strong>, not ranked — the owner's standing rule, enforced in code.</p>
+    <form id="bounty-form">
+      <input name="title" required placeholder="Bounty title" maxlength="140">
+      <div class="row">
+        <input name="prizeUsd" type="number" min="0" placeholder="Prize $" required>
+        <input name="winners" type="number" min="1" value="1" title="Winners">
+        <input name="entryFeeUsd" type="number" min="0" value="0" title="Entry fee $">
+        <input name="effortHours" type="number" min="0.5" step="0.5" value="4" title="Effort hours">
+      </div>
+      <input name="deadline" type="datetime-local">
+      <button>Add bounty</button>
+    </form>
+    <div id="bounties"></div>
+  </section>
+
+  <section class="card">
+    <h2>🐙 GitHub via Sprites Connector</h2>
+    <p class="hint">No token in this Sprite. The gateway attaches the credential after checking this Sprite's identity and policy. Sync open issues, or file today's digest as an issue (owner-confirm only).</p>
+    <form id="github-form">
+      <input name="repo" placeholder="owner/repo" value="matcha-le/matcha-desk">
+      <div class="row">
+        <button type="submit">Sync open issues</button>
+        <button type="button" id="digest-btn" class="secondary">File digest issue…</button>
+      </div>
+    </form>
+    <pre id="github-out" class="out">Not synced yet.</pre>
+  </section>
+
+  <section class="card">
+    <h2>📰 Morning digest</h2>
+    <p class="hint">What the operator reads with coffee: open P1s first, then the free queue worth chasing.</p>
+    <pre id="digest" class="out"></pre>
+    <button id="copy-digest" class="secondary">Copy digest</button>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  Built during Hack-mas (26 Dec 2026 – 1 Jan 2027). Node stdlib only, deterministic agent — no LLM bill, fits the $1 no-card welcome credit. <a href="/connected?format=json">/connected?format=json</a>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
